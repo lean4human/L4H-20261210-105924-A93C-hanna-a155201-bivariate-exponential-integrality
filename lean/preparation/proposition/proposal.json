@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m$, define the formal power series in $\\mathbb{Q}[y][[x]]$",
+      "id": "signed-parameter-and-ring",
+      "lean_fragment": "  ∀ (m : ℤ) (n j : ℕ), ∃ z : ℤ,\n    let logarithmicInput : PowerSeries (Polynomial ℚ) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_m(x,y)=\\exp\\!\\left(\\sum_{r\\ge 1}\\frac{(m^r+y)^r}{r}\\,x^r\\right).\n$$",
+      "id": "formal-exponential-definition",
+      "lean_fragment": "    let logarithmicInput : PowerSeries (Polynomial ℚ) :=\n      PowerSeries.mk fun k => (1 / (k : ℚ)) •\n        (Polynomial.C ((m : ℚ) ^ k) + Polynomial.X) ^ k\n    let exponential : PowerSeries (Polynomial ℚ) :=\n      (PowerSeries.exp (Polynomial ℚ)).subst logarithmicInput",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $[x^n y^j]F_m(x,y)\\in\\mathbb{Z}$ for every $m\\in\\mathbb{Z}$ and all integers $n,j\\ge 0$.",
+      "id": "all-coefficients-are-integral",
+      "lean_fragment": "  ∀ (m : ℤ) (n j : ℕ), ∃ z : ℤ,\n    let logarithmicInput : PowerSeries (Polynomial ℚ) :=\n      PowerSeries.mk fun k => (1 / (k : ℚ)) •\n        (Polynomial.C ((m : ℚ) ^ k) + Polynomial.X) ^ k\n    let exponential : PowerSeries (Polynomial ℚ) :=\n      (PowerSeries.exp (Polynomial ℚ)).subst logarithmicInput\n    (PowerSeries.coeff n exponential).coeff j = (z : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variables $x$ and $y$ are independent. The exponent has zero coefficient at $x^0$, so the exponential is defined formally. The notation $[x^n y^j]$ means taking the coefficient of $x^n$ first and then the coefficient of $y^j$.",
+      "id": "independence-zero-constant-and-extraction",
+      "lean_fragment": "    let logarithmicInput : PowerSeries (Polynomial ℚ) :=\n      PowerSeries.mk fun k => (1 / (k : ℚ)) •\n        (Polynomial.C ((m : ℚ) ^ k) + Polynomial.X) ^ k\n    let exponential : PowerSeries (Polynomial ℚ) :=\n      (PowerSeries.exp (Polynomial ℚ)).subst logarithmicInput\n    (PowerSeries.coeff n exponential).coeff j = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22aa2a7e63d7aff8598ab43e66d4f3c9be2b9d72",
+  "reading": {
+    "en": {
+      "contribution": "Lean records the signed parameter, the two independent indices and an integer witness for each rational coefficient. The pinned TrureTuring declaration proves this full assertion.",
+      "credit": "Paul D. Hanna proposed the conjecture in the sole COMMENTS paragraph of OEIS A155201. The AUTHOR line dates the entry. The pinned full formal proof is credited separately to TrureTuring.",
+      "motivation": "The A155201 generating function is a specialization of a two-variable formal exponential. The integrality conjecture concerns every monomial coefficient before specialization.",
+      "statement": "For each integer $m$, define the formal power series in $\\mathbb{Q}[y][[x]]$\n$$\nF_m(x,y)=\\exp\\!\\left(\\sum_{r\\ge 1}\\frac{(m^r+y)^r}{r}\\,x^r\\right).\n$$\nProve or disprove that $[x^n y^j]F_m(x,y)\\in\\mathbb{Z}$ for every $m\\in\\mathbb{Z}$ and all integers $n,j\\ge 0$.",
+      "title": "Hanna’s bivariate formal exponential integrality conjecture (OEIS A155201)"
+    },
+    "zh": {
+      "contribution": "Lean 保留任意整数参数及两个独立的非负下标，并为每个有理系数要求一个整数见证。固定上游声明证明同一完整命题。",
+      "credit": "Paul D. Hanna 在 OEIS A155201 的 COMMENTS 唯一一段提出此猜想。AUTHOR 栏记录条目日期。完整形式化证明另归功于固定版本的 TrureTuring。",
+      "motivation": "A155201 的一元生成函数是这个二元形式指数的特例。保留两个独立变量，可以逐项考察每个多项式系数中的整数性。",
+      "statement": "对每个整数 $m$，在 $\\mathbb{Q}[y][[x]]$ 中定义形式幂级数\n$$\nF_m(x,y)=\\exp\\!\\left(\\sum_{r\\ge 1}\\frac{(m^r+y)^r}{r}\\,x^r\\right).\n$$\n请证明或否证这一断言，即对所有 $m\\in\\mathbb{Z}$ 及所有非负整数 $n,j$，都有 $[x^n y^j]F_m(x,y)\\in\\mathbb{Z}$。",
+      "title": "Hanna 的二元形式指数整数系数猜想（OEIS A155201）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105924-A93C-hanna-a155201-bivariate-exponential-integrality",
+  "review_scope": {
+    "boundary_cases": "Zero and negative m, n = 0, j = 0 and all j > n are included. The logarithmic constant is zero and the exponential constant polynomial is one.",
+    "correspondence": {
+      "conclusion": "Every coefficient in every bidegree is an integer for every m. Lean expresses this as equality in ℚ with the cast of some integer.",
+      "correspondence": "The coefficient generator matches the summands, y is Polynomial.X, and the x-degree coefficient is extracted before the y-degree coefficient.",
+      "definitions": "The logarithmic input has coefficient (m^k + y)^k/k at each positive degree k and zero at degree zero. Substitution into PowerSeries.exp gives its formal exponential.",
+      "hypotheses": "The parameter is an integer, the variables are independent and the indices are natural numbers. The zero constant term follows from the defining sum.",
+      "reviewer": "site-review-_voXLZEp4TE_J1BTSCz--GFm1x-PA4xtStoz3zERWSU",
+      "scope": "The target covers the entire general conjecture in COMMENTS. The entry heading takes m = 2 and y = 1, and the coefficient triangle A155810 fixes m = 2.",
+      "source_statement": "The sole COMMENTS paragraph of OEIS A155201 conjectures that the specified two-variable formal exponential has integer coefficients for every integer m."
+    },
+    "dependencies": "The target uses Mathlib’s polynomial and formal-series operations. The proposed proof cites a pinned TrureTuring theorem with the same definitions.",
+    "domains": "The parameter m belongs to ℤ and n,j belong to ℕ. The extracted coefficient belongs to ℚ with its witness in ℤ.",
+    "nonvacuity": "The input domains are inhabited. The formal series and nested coefficient are defined at every quantified tuple.",
+    "preparer": "site-publication-22aa2a7e63d7aff8598ab43e66d4f3c9be2b9d72",
+    "reviewer": "site-review-_voXLZEp4TE_J1BTSCz--GFm1x-PA4xtStoz3zERWSU",
+    "source_sha256": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5",
+    "target_digest": "0b825c68c761f294e24ec7a1b995330559d2c6ee434a6156ef0df2c5fd51bbd8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A155201, sole COMMENTS paragraph (first %C in the archived internal revision #10), beginning “More generally, it appears that for m integer”.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the general conjecture in A155201. TrureTuring proves it for every signed integer parameter and both unrestricted nonnegative coefficient indices in D5.S1.Recurrence.Algebraic.HannaA155201BivariateIntegrality.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "22aa2a7e63d7aff8598ab43e66d4f3c9be2b9d72",
+    "sha256": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5"
+  },
+  "source_digest": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5",
+  "sources": {
+    "README.md": {
+      "sha256": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℤ) (n j : ℕ), ∃ z : ℤ,\n    let logarithmicInput : PowerSeries (Polynomial ℚ) :=\n      PowerSeries.mk fun k => (1 / (k : ℚ)) •\n        (Polynomial.C ((m : ℚ) ^ k) + Polynomial.X) ^ k\n    let exponential : PowerSeries (Polynomial ℚ) :=\n      (PowerSeries.exp (Polynomial ℚ)).subst logarithmicInput\n    (PowerSeries.coeff n exponential).coeff j = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "0b825c68c761f294e24ec7a1b995330559d2c6ee434a6156ef0df2c5fd51bbd8"
+  },
+  "target_id": "proposition"
+}

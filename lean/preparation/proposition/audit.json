@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both zero and negative m use the same polynomial coefficient construction.",
+      "clause": "signed-parameter-and-ring",
+      "conclusion": "The series used in the coefficient assertion belongs to the stated formal ring for every parameter.",
+      "definitions": "PowerSeries (Polynomial ℚ) encodes series in x with rational polynomials in the independent variable y as coefficients.",
+      "dependencies": "Mathlib supplies the integer, rational, polynomial and formal power series types.",
+      "hypotheses": "The integer domain for m is the sole restriction on that parameter. The Lean binder has the same domain.",
+      "nonvacuity": "Every integer parameter casts to ℚ and yields a rational polynomial at each degree.",
+      "quantifiers": "The binder m : ℤ ranges over all signed integers before either coefficient index is fixed.",
+      "scope_and_credit": "Hanna’s COMMENTS give the signed parameter. The entry heading concerns the specialization m = 2 and y = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the natural-indexed Lean function, rational 1/0 = 0, so the degree-zero slot contributes zero.",
+      "clause": "formal-exponential-definition",
+      "conclusion": "The output is the formal exponential with those logarithmic coefficients at all positive degrees.",
+      "definitions": "The kth coefficient is 1/k times the kth power of the sum of m^k and Polynomial.X. Substitution into PowerSeries.exp defines F_m.",
+      "dependencies": "Mathlib supplies PowerSeries.mk, rational scalar multiplication and formal substitution into the exponential series.",
+      "hypotheses": "Starting at r = 1 gives a zero constant term and makes formal exponential substitution well defined.",
+      "nonvacuity": "At fixed x degree only finitely many powers of the zero-constant series can contribute.",
+      "quantifiers": "The source sum covers every positive r. Lean uses a coefficient function on every natural degree k.",
+      "scope_and_credit": "The sole COMMENTS paragraph of A155201 states this formula with both variables retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes zero indices and all j greater than n. A vanishing coefficient is still in scope.",
+      "clause": "all-coefficients-are-integral",
+      "conclusion": "Equality with the rational cast of an integer expresses the positive coefficient-integrality assertion to prove or disprove.",
+      "definitions": "PowerSeries.coeff n returns a polynomial in y. Its coefficient at j is a rational number.",
+      "dependencies": "The conclusion uses two Mathlib coefficient operations and the standard integer cast into ℚ.",
+      "hypotheses": "The sole input restrictions are m in ℤ and n,j in ℕ. The assertion spans all such tuples.",
+      "nonvacuity": "The coefficient exists for every m,n,j, with integer witness one at n = j = 0.",
+      "quantifiers": "All signed m and all natural n,j are quantified independently, with an integer witness chosen for each tuple.",
+      "scope_and_credit": "Paul D. Hanna posed the conjecture in COMMENTS. The pinned TrureTuring theorem proves the full positive assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x degree zero the exponential has constant polynomial one, giving one at y degree zero and zero at every positive y degree.",
+      "clause": "independence-zero-constant-and-extraction",
+      "conclusion": "The nested extraction gives exactly the single coefficient denoted by [x^n y^j] in the frozen manuscript.",
+      "definitions": "The outer PowerSeries.coeff extracts the x degree, then the inner Polynomial.coeff extracts the y degree.",
+      "dependencies": "Mathlib formal substitution and polynomial operations realize the two algebraic layers.",
+      "hypotheses": "The zero constant term follows from the sum starting at one and is encoded by the rational degree-zero factor.",
+      "nonvacuity": "Every natural index has a defined polynomial coefficient, including degrees outside the polynomial’s support.",
+      "quantifiers": "The two independent indeterminates are represented in distinct layers, and the coefficient indices are separately universal.",
+      "scope_and_credit": "The frozen assumptions spell out the independent variables and coefficient meaning in Hanna’s full two-variable conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26d38ffad536bc4bd936e1b098558f49c1ddec88427f54d3557e253ccfa051a7",
+  "repository": "lean4human/L4H-20261210-105924-A93C-hanna-a155201-bivariate-exponential-integrality",
+  "reviewer_operation": "site-review-_voXLZEp4TE_J1BTSCz--GFm1x-PA4xtStoz3zERWSU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole COMMENTS paragraph of OEIS A155201 was matched against the frozen statement, assumptions and Lean. The signed parameter, complete logarithmic input, formal exponential and universal integer-coefficient conclusion are all present. The entry heading, recurrence, examples and triangle describe specializations or coefficient expressions. The entry poses a single independent conjecture.",
+  "source_digest": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5",
+  "target_id": "proposition"
+}

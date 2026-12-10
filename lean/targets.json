@@ -24,6 +24,30 @@
           "value": "这个断言要求形式指数展开的每个多项式系数中的各项系数都是整数。取 $m=2$ 和 $y=1$ 即得 A155201 的生成函数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and negative m, n = 0, j = 0 and all j > n are included. The logarithmic constant is zero and the exponential constant polynomial is one.",
+        "correspondence": {
+          "conclusion": "Every coefficient in every bidegree is an integer for every m. Lean expresses this as equality in ℚ with the cast of some integer.",
+          "correspondence": "The coefficient generator matches the summands, y is Polynomial.X, and the x-degree coefficient is extracted before the y-degree coefficient.",
+          "definitions": "The logarithmic input has coefficient (m^k + y)^k/k at each positive degree k and zero at degree zero. Substitution into PowerSeries.exp gives its formal exponential.",
+          "hypotheses": "The parameter is an integer, the variables are independent and the indices are natural numbers. The zero constant term follows from the defining sum.",
+          "reviewer": "site-review-_voXLZEp4TE_J1BTSCz--GFm1x-PA4xtStoz3zERWSU",
+          "scope": "The target covers the entire general conjecture in COMMENTS. The entry heading takes m = 2 and y = 1, and the coefficient triangle A155810 fixes m = 2.",
+          "source_statement": "The sole COMMENTS paragraph of OEIS A155201 conjectures that the specified two-variable formal exponential has integer coefficients for every integer m."
+        },
+        "dependencies": "The target uses Mathlib’s polynomial and formal-series operations. The proposed proof cites a pinned TrureTuring theorem with the same definitions.",
+        "domains": "The parameter m belongs to ℤ and n,j belong to ℕ. The extracted coefficient belongs to ℚ with its witness in ℤ.",
+        "evidence": {
+          "audit_sha256": "8edcb6516e0644646ee08e4909b4f6329c7ca9e61e6fbc6893e1ebf1ea78e085",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26d38ffad536bc4bd936e1b098558f49c1ddec88427f54d3557e253ccfa051a7"
+        },
+        "nonvacuity": "The input domains are inhabited. The formal series and nested coefficient are defined at every quantified tuple.",
+        "preparer": "site-publication-22aa2a7e63d7aff8598ab43e66d4f3c9be2b9d72",
+        "reviewer": "site-review-_voXLZEp4TE_J1BTSCz--GFm1x-PA4xtStoz3zERWSU",
+        "source_sha256": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5",
+        "target_digest": "0b825c68c761f294e24ec7a1b995330559d2c6ee434a6156ef0df2c5fd51bbd8"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "22aa2a7e63d7aff8598ab43e66d4f3c9be2b9d72",
         "sha256": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b825c68c761f294e24ec7a1b995330559d2c6ee434a6156ef0df2c5fd51bbd8"
     }
   }
