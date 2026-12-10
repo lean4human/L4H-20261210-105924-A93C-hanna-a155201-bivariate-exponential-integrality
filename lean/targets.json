@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105924-A93C-hanna-a155201-bivariate-exponential-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m$, define the formal power series in $\\mathbb{Q}[y][[x]]$\n$$\nF_m(x,y)=\\exp\\!\\left(\\sum_{r\\ge 1}\\frac{(m^r+y)^r}{r}\\,x^r\\right).\n$$\nProve or disprove that $[x^n y^j]F_m(x,y)\\in\\mathbb{Z}$ for every $m\\in\\mathbb{Z}$ and all integers $n,j\\ge 0$.",
+          "title": "Hanna’s bivariate formal exponential integrality conjecture (OEIS A155201)",
+          "value": "The claim gives integrality of every polynomial coefficient of the formal exponential. Evaluating at $m=2$ and $y=1$ recovers the generating function of A155201."
+        },
+        "zh": {
+          "statement": "对每个整数 $m$，在 $\\mathbb{Q}[y][[x]]$ 中定义形式幂级数\n$$\nF_m(x,y)=\\exp\\!\\left(\\sum_{r\\ge 1}\\frac{(m^r+y)^r}{r}\\,x^r\\right).\n$$\n请证明或否证这一断言，即对所有 $m\\in\\mathbb{Z}$ 及所有非负整数 $n,j$，都有 $[x^n y^j]F_m(x,y)\\in\\mathbb{Z}$。",
+          "title": "Hanna 的二元形式指数整数系数猜想（OEIS A155201）",
+          "value": "这个断言要求形式指数展开的每个多项式系数中的各项系数都是整数。取 $m=2$ 和 $y=1$ 即得 A155201 的生成函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A155201, sole COMMENTS paragraph (first %C in the archived internal revision #10), beginning “More generally, it appears that for m integer”.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the general conjecture in A155201. TrureTuring proves it for every signed integer parameter and both unrestricted nonnegative coefficient indices in D5.S1.Recurrence.Algebraic.HannaA155201BivariateIntegrality.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "22aa2a7e63d7aff8598ab43e66d4f3c9be2b9d72",
+        "sha256": "dfa8a0330e32ad71667cb427feb66b096059c1b3c4e2d103d4e9824695d772e5"
+      },
+      "state": "preparing",
+      "target_digest": "0b825c68c761f294e24ec7a1b995330559d2c6ee434a6156ef0df2c5fd51bbd8"
+    }
+  }
 }
